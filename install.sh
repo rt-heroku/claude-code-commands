@@ -1,10 +1,11 @@
 #!/bin/bash
+set -euo pipefail
 
 # Install Claude Code thinking commands globally
+REPO="rt-heroku/claude-code-commands"
+BRANCH="main"
+BASE_URL="https://raw.githubusercontent.com/$REPO/$BRANCH"
 DEST="$HOME/.claude/commands"
-SOURCE="$(dirname "$0")"
-
-mkdir -p "$DEST"
 
 commands=(
   "lets-think.md"
@@ -16,12 +17,21 @@ commands=(
   "challenge-me.md"
 )
 
+mkdir -p "$DEST"
+
 echo "Installing Claude Code commands to $DEST..."
 echo ""
 
+# Detect if running locally (cloned repo) or via curl
+SOURCE="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd)"
+
 for cmd in "${commands[@]}"; do
-  cp "$SOURCE/$cmd" "$DEST/$cmd"
   name="${cmd%.md}"
+  if [ -f "$SOURCE/$cmd" ] 2>/dev/null; then
+    cp "$SOURCE/$cmd" "$DEST/$cmd"
+  else
+    curl -fsSL "$BASE_URL/$cmd" -o "$DEST/$cmd"
+  fi
   echo "  ✓ /$name"
 done
 

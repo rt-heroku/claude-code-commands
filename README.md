@@ -4,9 +4,17 @@ A set of custom slash commands that shift Claude Code from "code writer" to "thi
 
 ## Install
 
+**One-liner (recommended):**
+
 ```bash
-chmod +x install.sh
-./install.sh
+curl -fsSL https://raw.githubusercontent.com/rt-heroku/claude-code-commands/main/install.sh | bash
+```
+
+**From a local clone:**
+
+```bash
+git clone https://github.com/rt-heroku/claude-code-commands.git
+cd claude-code-commands && ./install.sh
 ```
 
 Or manually copy any `.md` file to `~/.claude/commands/`
